@@ -6,6 +6,7 @@ on:
     paths:
       - RJD2K_Shoe_Converter_V2_Android_Project.zip
       - .github/workflows/android.yml
+      - upgrade_v21.py
 permissions:
   contents: read
 jobs:
@@ -19,6 +20,7 @@ jobs:
           mkdir -p android-project
           unzip -q RJD2K_Shoe_Converter_V2_Android_Project.zip -d android-project
           test -f android-project/app/build.gradle
+          python3 upgrade_v21.py android-project
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -46,6 +48,6 @@ jobs:
         run: test -s android-project/app/build/outputs/apk/debug/app-debug.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: RJD2K-Shoe-Converter-V2-debug
+          name: RJD2K-Shoe-Converter-V2.1-debug
           path: android-project/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
